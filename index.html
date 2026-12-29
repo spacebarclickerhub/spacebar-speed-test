@@ -1,0 +1,9 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spacebar Clicker Hub - 10 Second Spacebar Speed Test</title>
+<style>body{margin:0;background:#0a0a0a;color:#fff;font-family:Arial,sans-serif;text-align:center;padding:40px 16px}h1{color:#b6ff2e}#pad{margin:28px auto;max-width:640px;padding:64px 20px;border:3px solid #b6ff2e;border-radius:18px;font-size:28px;cursor:pointer;user-select:none;background:#151515}#pad:active{background:#243300}a{color:#b6ff2e;font-size:18px}</style></head>
+<body><h1>Spacebar Speed Test</h1><p>Press the spacebar (or tap the pad) as many times as you can in 10 seconds.</p>
+<div id="pad">Click / press SPACE to start</div><p id="out">Presses: 0</p>
+<p>Full 1, 5, 10, 30 and 60 second tests with PPS ratings: <a href="https://spacebarclickerhub.com/" target="_blank" rel="noopener">Spacebar Clicker Hub</a></p>
+<script>let n=0,t=null,end=0;const pad=document.getElementById('pad'),out=document.getElementById('out');
+function hit(e){if(e.code&&e.code!=='Space')return;if(e.code)e.preventDefault();const now=Date.now();if(!t){t=now;end=now+10000;n=0;pad.textContent='GO!';}if(now<=end){n++;out.textContent='Presses: '+n+' | PPS: '+(n/((now-t)/1000||1)).toFixed(2);}else{pad.textContent='Done! '+(n/10).toFixed(2)+' PPS - click to retry';out.textContent='Final: '+n+' presses in 10 seconds = '+(n/10).toFixed(2)+' PPS';t=null;}}
+pad.addEventListener('click',hit);document.addEventListener('keydown',e=>{if(!e.repeat)hit(e)});</script></body></html>
